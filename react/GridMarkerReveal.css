@@ -1,0 +1,128 @@
+/**
+ * AnimateBox.dev — Grid Marker Reveal
+ * https://animatebox.dev
+ *
+ * Guttered tile grid + growing FLIP progress marker, then
+ * center-out horizontal collapse. Theme via --ab-gmr-*.
+ */
+
+.ab-grid-marker-reveal {
+  --ab-gmr-bg: #0b0b0c;
+  --ab-gmr-tile: #2e2e32;
+  --ab-gmr-tile-alt: #3a3a40;
+  --ab-gmr-stop: #f3f1ec;
+  --ab-gmr-stop-active: #8a8a90;
+  --ab-gmr-marker-bg: #f3f1ec;
+  --ab-gmr-marker-fg: #0b0b0c;
+  --ab-gmr-gap: 2px;
+  --ab-gmr-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--ab-gmr-font);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ab-grid-marker-reveal__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--ab-gmr-bg);
+}
+
+.ab-grid-marker-reveal__grid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gmr-gap);
+  transform: translate(-50%, -50%);
+}
+
+.ab-grid-marker-reveal__tile {
+  background: var(--ab-gmr-tile);
+  will-change: transform, opacity;
+}
+
+.ab-grid-marker-reveal__tile.is-alt {
+  background: var(--ab-gmr-tile-alt);
+}
+
+.ab-grid-marker-reveal__tile.is-stop {
+  background: var(--ab-gmr-stop);
+}
+
+.ab-grid-marker-reveal__tile.is-stop-active {
+  background: var(--ab-gmr-stop-active);
+}
+
+.ab-grid-marker-reveal__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ab-gmr-marker-bg);
+  color: var(--ab-gmr-marker-fg);
+  font-family: var(--ab-gmr-font);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  will-change: transform;
+}
+
+.ab-grid-marker-reveal__marker-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-grid-marker-reveal__marker-inner p {
+  margin: 0;
+}
+
+.ab-grid-marker-reveal__marker-inner img,
+.ab-grid-marker-reveal__marker-inner svg {
+  width: 46%;
+  height: 46%;
+  object-fit: contain;
+}
+
+.ab-grid-marker-reveal__mark {
+  display: block;
+  width: 38%;
+  height: 38%;
+  background: var(--ab-gmr-marker-fg);
+}
+
+.ab-grid-marker-reveal__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ab-gmr-char,
+.ab-gmr-word,
+.ab-gmr-line {
+  display: inline-block;
+  will-change: transform;
+}

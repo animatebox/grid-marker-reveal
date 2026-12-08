@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grid Marker Reveal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.62);
+        --page-soft: rgba(243, 241, 236, 0.4);
+        --page-line: rgba(243, 241, 236, 0.18);
+        --page-placeholder: #1c1c1f;
+
+        --h3-min-height: 900px;
+        --h3-stage-width: 1920px;
+        --h3-word-size: clamp(72px, 14.48vw, 278px);
+        --h3-logo-left: 45px;
+        --h3-logo-top: 28px;
+        --h3-logo-width: 802px;
+        --h3-tagline-left: 64px;
+        --h3-tagline-top: 265px;
+        --h3-tagline-width: 330px;
+        --h3-tagline-line: 32px;
+        --h3-photo-w: 160px;
+        --h3-photo-h: 200px;
+        --h3-photo-caption-gap: 6px;
+        --h3-row1-top: 169px;
+        --h3-photo1-left: 876px;
+        --h3-photo2-left: 1160px;
+        --h3-photo3-left: 1465px;
+        --h3-row2-top: 426px;
+        --h3-photo4-left: 40px;
+        --h3-photo5-left: 340px;
+        --h3-photo6-left: 640px;
+        --h3-photo7-left: 940px;
+        --h3-studio-right: 24px;
+        --h3-studio-bottom: 72px;
+        --h3-facts-left: 465px;
+        --h3-facts-top: 788px;
+        --h3-facts-gap: 101px;
+        --h3-fact-width: 217px;
+        --h3-fact-pad: 15px;
+        --h3-fact-gap: 10px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        height: 100%;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .site {
+        position: relative;
+        min-height: 100vh;
+        isolation: isolate;
+        background: var(--page-bg);
+      }
+
+      .hero-3 {
+        position: relative;
+        overflow-x: clip;
+        color: var(--page-muted);
+        background: var(--page-bg);
+      }
+
+      .hero-3__stage {
+        position: relative;
+        width: min(100%, var(--h3-stage-width));
+        margin-inline: auto;
+        padding: 1.5rem 1rem 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__stage {
+          min-height: var(--h3-min-height);
+          padding: 0;
+        }
+      }
+
+      .hero-3__logo {
+        position: relative;
+        display: inline-block;
+        margin: 0;
+        max-width: 100%;
+        line-height: 0.85;
+      }
+
+      .hero-3__logo-text {
+        display: block;
+        margin: 0;
+        color: var(--page-fg);
+        font-size: clamp(3.5rem, 12vw, 9.5rem);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        overflow: hidden;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__logo {
+          position: absolute;
+          left: var(--h3-logo-left);
+          top: var(--h3-logo-top);
+          width: var(--h3-logo-width);
+        }
+
+        .hero-3__logo-text {
+          font-size: clamp(5rem, 8.4vw, 9.75rem);
+        }
+      }
+
+      .hero-3__tagline {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        max-width: var(--h3-tagline-width);
+        margin: 1.25rem 0 0;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__tagline {
+          position: absolute;
+          left: var(--h3-tagline-left);
+          top: var(--h3-tagline-top);
+          margin: 0;
+        }
+      }
+
+      .hero-3__tagline-line {
+        flex-shrink: 0;
+        width: var(--h3-tagline-line);
+        height: 1px;
+        margin-top: 0.45rem;
+        background: currentColor;
+      }
+
+      .hero-3__tagline-text {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.25;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: inherit;
+        overflow: hidden;
+      }
+
+      .hero-3__photos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__photos {
+          display: contents;
+        }
+      }
+
+      .hero-3__photo {
+        margin: 0;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__photo {
+          position: absolute;
+          width: var(--h3-photo-w);
+          will-change: transform;
+        }
+
+        .hero-3__photo--1 {
+          left: var(--h3-photo1-left);
+          top: var(--h3-row1-top);
+        }
+
+        .hero-3__photo--2 {
+          left: var(--h3-photo2-left);
+          top: var(--h3-row1-top);
+        }
+
+        .hero-3__photo--3 {
+          left: var(--h3-photo3-left);
+          top: var(--h3-row1-top);
+        }
+
+        .hero-3__photo--4 {
+          left: var(--h3-photo4-left);
+          top: var(--h3-row2-top);
+        }
+
+        .hero-3__photo--5 {
+          left: var(--h3-photo5-left);
+          top: var(--h3-row2-top);
+        }
+
+        .hero-3__photo--6 {
+          left: var(--h3-photo6-left);
+          top: var(--h3-row2-top);
+        }
+
+        .hero-3__photo--7 {
+          left: var(--h3-photo7-left);
+          top: var(--h3-row2-top);
+        }
+      }
+
+      .hero-3__photo-frame {
+        display: block;
+        width: 100%;
+        overflow: clip;
+        background: var(--page-placeholder);
+        aspect-ratio: 160 / 200;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__photo-frame {
+          width: var(--h3-photo-w);
+          height: var(--h3-photo-h);
+          aspect-ratio: auto;
+        }
+      }
+
+      .hero-3__photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.05);
+        pointer-events: none;
+      }
+
+      .hero-3__photo-caption {
+        margin-top: var(--h3-photo-caption-gap);
+        font-size: 0.7rem;
+        line-height: 1.2;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+      }
+
+      .hero-3__studio {
+        margin: 2rem 0 0;
+        font-size: var(--h3-word-size);
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        text-align: right;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--page-fg);
+        overflow: hidden;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__studio {
+          position: absolute;
+          right: var(--h3-studio-right);
+          bottom: var(--h3-studio-bottom);
+          margin: 0;
+        }
+      }
+
+      .hero-3__facts {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__facts {
+          position: absolute;
+          left: var(--h3-facts-left);
+          top: var(--h3-facts-top);
+          flex-direction: row;
+          align-items: flex-end;
+          gap: var(--h3-facts-gap);
+          margin: 0;
+        }
+      }
+
+      .hero-3__fact {
+        display: flex;
+        flex-direction: column;
+        gap: var(--h3-fact-gap);
+        padding-left: var(--h3-fact-pad);
+        border-left: 1px solid var(--page-line);
+      }
+
+      @media (min-width: 1024px) {
+        .hero-3__fact {
+          width: var(--h3-fact-width);
+        }
+      }
+
+      .hero-3__fact-label {
+        margin: 0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        font-weight: 500;
+        color: var(--page-soft);
+      }
+
+      .hero-3__fact-value {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--page-fg);
+      }
+
+      .replay {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 120;
+        appearance: none;
+        border: 1px solid var(--page-line);
+        background: #141416;
+        color: var(--page-fg);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.7rem 1rem;
+        cursor: pointer;
+      }
+
+      .replay:hover,
+      .replay:focus-visible {
+        background: #1c1c1f;
+        outline: none;
+      }
+
+      @media (max-width: 1023px) {
+        .hero-3__photo--3,
+        .hero-3__photo--6,
+        .hero-3__photo--7 {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site" id="page">
+      <section class="hero-3" id="hero">
+        <div class="hero-3__stage">
+          <h1 class="hero-3__logo">
+            <span class="hero-3__logo-text" id="hero-logo">Studio</span>
+          </h1>
+
+          <p class="hero-3__tagline">
+            <span class="hero-3__tagline-line" aria-hidden="true"></span>
+            <span class="hero-3__tagline-text" id="hero-tagline">
+              A design studio creating bold brands and digital experiences
+              through clarity, motion, and timeless design.
+            </span>
+          </p>
+
+          <div class="hero-3__photos">
+            <figure class="hero-3__photo hero-3__photo--1">
+              <span class="hero-3__photo-frame">
+                <img
+                  src="./assets/hero/photo-01.webp"
+                  alt=""
+                  width="160"
+                  height="200"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+              <figcaption class="hero-3__photo-caption">Creative</figcaption>
+            </figure>
+
+            <figure class="hero-3__photo hero-3__photo--2">
+              <span class="hero-3__photo-frame">
+                <img
+                  src="./assets/hero/photo-02.webp"
+                  alt=""
+                  width="160"
+                  height="200"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+              <figcaption class="hero-3__photo-caption">Innovation</figcaption>
+            </figure>
+
+            <figure class="hero-3__photo hero-3__photo--3">
+              <span class="hero-3__photo-frame">
+                <img
+                  src="./assets/hero/photo-03.webp"
+                  alt=""
+                  width="160"
+                  height="200"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+              <figcaption class="hero-3__photo-caption">Artistry</figcaption>
+            </figure>
+
+            <figure class="hero-3__photo hero-3__photo--4">
+              <span class="hero-3__photo-frame">
+                <img
+                  src="./assets/hero/photo-04.webp"
+                  alt=""
+                  width="160"
+                  height="200"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+              <figcaption class="hero-3__photo-caption">Strategy</figcaption>
+            </figure>
+
+            <figure class="hero-3__photo hero-3__photo--5">
+              <span class="hero-3__photo-frame">
+                <img
+                  src="./assets/hero/photo-05.webp"
+                  alt=""
+                  width="160"
+                  height="200"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+              <figcaption class="hero-3__photo-caption">Storytelling</figcaption>
+            </figure>
+
+            <figure class="hero-3__photo hero-3__photo--6">
+              <span class="hero-3__photo-frame">
+                <img
+                  src="./assets/hero/photo-06.webp"
+                  alt=""
+                  width="160"
+                  height="200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <figcaption class="hero-3__photo-caption">Refined</figcaption>
+            </figure>
+
+            <figure class="hero-3__photo hero-3__photo--7">
+              <span class="hero-3__photo-frame">
+                <img
+                  src="./assets/hero/photo-07.webp"
+                  alt=""
+                  width="160"
+                  height="200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <figcaption class="hero-3__photo-caption">Passionate</figcaption>
+            </figure>
+          </div>
+
+          <p class="hero-3__studio" id="hero-studio">Studio</p>
+
+          <div class="hero-3__facts">
+            <div class="hero-3__fact">
+              <p class="hero-3__fact-label">Schedule a call</p>
+              <a class="hero-3__fact-value" href="tel:4165550128">416-555-0128</a>
+              <p class="hero-3__fact-value">604-555-0176</p>
+            </div>
+            <div class="hero-3__fact">
+              <p class="hero-3__fact-label">Friendly team</p>
+              <p class="hero-3__fact-value">101 Richmond, Toronto, Canada</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="loader-host"></div>
+    <button type="button" class="replay" id="replay">Replay</button>
+
+    <script src="../vendor/gsap/dist/gsap.min.js"></script>
+    <script src="../vendor/gsap/dist/Flip.min.js"></script>
+    <script src="../vendor/gsap/dist/SplitText.min.js"></script>
+    <script src="./grid-marker-reveal.js"></script>
+    <script>
+      const photos = Array.from(document.querySelectorAll(".hero-3__photo"));
+      const facts = document.querySelector(".hero-3__facts");
+      const logo = document.querySelector("#hero-logo");
+
+      function prepPage() {
+        window.gsap.set(photos, { opacity: 0, y: 28, scale: 0.94 });
+        window.gsap.set(facts, { opacity: 0, y: 18 });
+        window.gsap.set(logo, { opacity: 0, y: 24 });
+      }
+
+      function revealPageExtras() {
+        window.gsap.to(logo, {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          ease: "power3.out",
+        });
+        window.gsap.to(photos, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.9,
+          stagger: { each: 0.06, from: "random" },
+          ease: "power3.out",
+          delay: 0.12,
+        });
+        window.gsap.to(facts, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          delay: 0.35,
+        });
+      }
+
+      document.fonts.ready.then(() => {
+        prepPage();
+
+        const api = createGridMarkerReveal("#loader-host", {
+          oncePerSession: false,
+          startDelay: 0.45,
+          revealTitle: "#hero-studio",
+          revealSubtitle: "#hero-tagline",
+          onComplete: revealPageExtras,
+        });
+
+        document.getElementById("replay")?.addEventListener("click", () => {
+          prepPage();
+          api.replay();
+        });
+      });
+    </script>
+  </body>
+</html>
